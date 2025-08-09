@@ -1,0 +1,28 @@
+# 规则配置
+rules:
+  - !SINGLE
+    tables:
+      # 加载全部单表
+      - "ds_0.*"
+  - !SHARDING
+    tables:
+      user:
+        # 配置数据表分片规则
+        actualDataNodes: ds_0.user_${0..1}
+        tableStrategy:
+          standard:
+            shardingColumn: id
+            # 分片算法
+            shardingAlgorithmName: user_inline
+    shardingAlgorithms:
+      user_inline:
+        type: INLINE
+        props:
+          algorithm-expression: user_${id % 2}
+
+props:
+  # 控制台打印 SQL 日志，便于调试
+  sql-show: true
+
+mode:
+  type: Standalone

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: shardingsphere-jdbc-demo
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/shardingsphere?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&tinyInt1isBit=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+
+
+
+
+#    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MYSQL;DATABASE_TO_LOWER=TRUE
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password:
+
+#  h2:
+#    console:
+#      enabled: true
+#  sql:
+#    init:
+#      schema-locations: classpath:user-init.sql
+#      mode: always
+  profiles:
+    active: test
+
+server:
+  port: 8080
